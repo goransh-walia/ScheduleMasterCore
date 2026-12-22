@@ -273,6 +273,7 @@ namespace Hos.ScheduleMaster.Core.Services
                     if (success)
                     {
                         w.LastUpdateTime = DateTime.Now;
+                        if (w.Status == 1) w.Status = 2; // 修复：若连接成功但处于空闲状态，尝试切换为可用状态
                         db.ServerNodes.Update(w);
                         await db.SaveChangesAsync();
                         ConfigurationCache.WorkerUnHealthCounter[w.NodeName] = 0;
